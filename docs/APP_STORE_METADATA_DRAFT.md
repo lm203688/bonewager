@@ -22,7 +22,7 @@ Status: ready for ASC entry; App Store record not yet created (Windows environme
 - Secondary: Games → Strategy (Roguelike is not an App Store subcategory).
 
 ## Promotional Text (170)
-Five dice. Two rerolls. Three stances. Hold what talks, reroll the rest, and choose STRIKE, HOLD or WARD before the crown answers. A premium offline dice-crafting roguelite.
+Five dice. Two rerolls. Three stances. Hold what talks, reroll the rest, and choose STRIKE, HOLD or WARD before the crown answers. An offline dice-crafting roguelite.
 
 ## Description
 Five dice, two rerolls and a table full of bad intentions.
