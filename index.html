@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Bonewager: Crown of Dice — a dice-crafting roguelite. Hold dice, reroll, choose STRIKE, HOLD or WARD, break three crowns. Offline, premium on iPhone and iPad.">
+<title>Bonewager: Crown of Dice — A Dice-Crafting Roguelite</title>
+<style>
+  @font-face { font-family:"Bone Lato"; src:url("assets/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Bone Lato"; src:url("assets/fonts/Lato-Semibold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Bone Lato"; src:url("assets/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap; }
+  :root { --bg:#0c0914; --bg2:#211530; --bg3:#0d0918; --panel:rgba(25,18,40,.82); --line:rgba(255,200,87,.22);
+    --gold:#ffc857; --garnet:#ff5d73; --ivory:#f3e6cc; --muted:#b9acc6; --teal:#4fd1c5; --violet:#c084fc; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ivory); font-family:"Bone Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .bg-wrap { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+    radial-gradient(820px 560px at 82% 6%, rgba(192,132,252,.18), transparent 65%),
+    radial-gradient(700px 520px at 10% 34%, rgba(255,93,115,.13), transparent 65%),
+    radial-gradient(900px 620px at 50% 88%, rgba(255,200,87,.10), transparent 68%),
+    linear-gradient(180deg, #0c0914 0%, #211530 50%, #0d0918 100%); }
+  .suit-wrap { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5; background:
+    radial-gradient(circle at 50% -12%, transparent 0 280px, rgba(255,200,87,.12) 280px 282px, transparent 283px 420px, rgba(192,132,252,.10) 420px 422px, transparent 423px 560px, rgba(255,200,87,.07) 560px 562px, transparent 563px 700px, rgba(192,132,252,.05) 700px 702px, transparent 703px); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  header.site { position:sticky; top:0; z-index:20; background:rgba(12,9,20,.86); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.site .wrap { display:flex; align-items:center; gap:18px; min-height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.09em; color:var(--ivory); }
+  .brand img { width:36px; height:36px; border-radius:10px; box-shadow:0 0 16px rgba(255,200,87,.35); }
+  .brand span small { display:block; font-size:10px; letter-spacing:.24em; color:var(--gold); font-weight:600; }
+  nav.top { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; letter-spacing:.08em; }
+  nav.top a { color:var(--muted); text-transform:uppercase; font-weight:700; } nav.top a:hover { color:var(--gold); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.04fr .96fr; gap:44px; align-items:center; padding:76px 22px 54px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); }
+  .kicker::before { content:""; width:28px; height:2px; background:linear-gradient(90deg, var(--gold), var(--garnet)); }
+  h1.title { margin:16px 0 6px; font-size:clamp(50px,8vw,96px); line-height:.94; letter-spacing:.03em; font-weight:900; color:#fff7e8; text-shadow:0 0 34px rgba(192,132,252,.34), 0 4px 0 rgba(0,0,0,.35); }
+  .title em { display:block; font-style:normal; font-size:clamp(18px,2.6vw,28px); letter-spacing:.42em; color:var(--gold); margin-top:12px; text-shadow:0 0 18px rgba(255,200,87,.35); }
+  .subtitle { margin:14px 0 14px; font-size:clamp(16px,2vw,20px); font-weight:600; letter-spacing:.06em; color:#eadcc4; }
+  .lede { margin:0 0 24px; max-width:570px; color:#d6c8df; font-size:17px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px; padding:0; list-style:none; }
+  .chips li { border:1px solid var(--line); background:rgba(25,18,40,.72); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:#eadfca; }
+  .chips li.p { border-color:rgba(255,200,87,.58); color:#ffe6a8; } .chips li.c { border-color:rgba(79,209,197,.5); color:#bdf4ea; } .chips li.v { border-color:rgba(192,132,252,.5); color:#e3d2ff; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; font-size:13px; border:1px solid var(--gold); }
+  .btn.primary { background:linear-gradient(135deg, #ffc857, #ff8a4c); color:#1b1206; box-shadow:0 0 28px rgba(255,200,87,.28); }
+  .btn.ghost { color:var(--gold); border-color:rgba(255,200,87,.5); background:rgba(255,200,87,.06); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .soon { font-size:12px; color:var(--muted); letter-spacing:.06em; }
+  .hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
+  .hero-art::before { content:""; position:absolute; inset:8% -5%; border-radius:50%; background:radial-gradient(circle, rgba(255,200,87,.24), rgba(192,132,252,.12) 52%, transparent 72%); filter:blur(22px); }
+  .hero-art img { position:relative; width:100%; height:auto; display:block; border-radius:18px; border:2px solid rgba(255,200,87,.55); box-shadow:0 0 0 1px rgba(192,132,252,.28), 0 22px 54px rgba(0,0,0,.62), 0 0 44px rgba(255,200,87,.18); }
+  .hero-art img.shift { margin-bottom:34px; }
+  section { padding:56px 0; }
+  .section-head { margin-bottom:26px; }
+  .section-head .eyebrow { font-size:12px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--garnet); }
+  h2 { margin:8px 0 8px; font-size:clamp(30px,4.2vw,46px); line-height:1.06; letter-spacing:.02em; font-weight:900; color:#fff6e4; }
+  .section-head p { margin:0; color:var(--muted); max-width:780px; font-size:16px; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:18px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.28); }
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .loop .panel h3 { margin:0 0 6px; font-size:19px; color:var(--gold); } .loop .panel p { margin:0; color:#d6c8df; font-size:15px; }
+  .loop .num { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:9px; border:1px solid rgba(255,200,87,.5); color:var(--gold); font-weight:800; margin-bottom:10px; background:rgba(255,200,87,.08); }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+  .split.rev .copy { order:2; }
+  .copy h3 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.1; color:#fff6e4; }
+  .copy p { color:#d6c8df; margin:0 0 14px; } .copy ul { margin:0 0 18px; padding-left:20px; color:#d6c8df; } .copy li { margin-bottom:8px; } .copy li b { color:var(--gold); }
+  .copy .eyebrow { font-size:12px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--garnet); }
+  .phone { width:min(330px,72vw); margin:0 auto; border-radius:30px; padding:9px; border:1px solid rgba(255,200,87,.6); background:linear-gradient(180deg, rgba(28,20,44,.96), rgba(10,8,18,.98)); box-shadow:0 26px 64px rgba(0,0,0,.6), 0 0 46px rgba(192,132,252,.16); }
+  .phone img { display:block; width:100%; height:auto; border-radius:22px; border:1px solid rgba(10,8,18,.9); }
+  .hand-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:16px; }
+  .hand { border:1px solid var(--line); background:rgba(18,13,30,.74); border-radius:12px; padding:10px 12px; font-size:13px; }
+  .hand span { display:block; color:var(--muted); font-size:11px; letter-spacing:.08em; text-transform:uppercase; } .hand b { color:#ffe6a8; font-size:14px; }
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+  .stat { text-align:center; padding:16px 10px; border:1px solid var(--line); border-radius:14px; background:rgba(18,13,30,.62); }
+  .stat b { display:block; font-size:30px; color:var(--gold); line-height:1; } .stat span { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); background:rgba(18,13,30,.64); border-radius:16px; padding:9px; }
+  .gallery img { width:100%; height:auto; display:block; border-radius:11px; } .gallery figcaption { padding:8px 4px 3px; font-size:13px; color:var(--muted); text-align:center; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modes .panel h3 { margin:0 0 6px; color:var(--gold); font-size:18px; } .modes .panel p { margin:0 0 8px; color:#d6c8df; font-size:15px; } .modes .panel small { color:var(--muted); font-size:13px; }
+  .closing { text-align:center; padding:64px 22px 76px; } .closing h2 { margin-bottom:10px; } .closing p { color:var(--muted); max-width:620px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between; align-items:center; } footer a { color:#e6d7bc; font-weight:600; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:46px; } .hero-art { max-width:460px; margin:0 auto; } .loop, .modes { grid-template-columns:1fr; } .split { grid-template-columns:1fr; gap:24px; } .split.rev .copy { order:0; } .hand-grid { grid-template-columns:repeat(2,1fr); } .gallery { grid-template-columns:repeat(2,1fr); } .stat-row { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { header.site .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } nav.top { margin-left:0; gap:10px 14px; font-size:12px; } .gallery { grid-template-columns:1fr 1fr; gap:10px; } }
+</style>
+</head>
+<body>
+<div class="bg-wrap"></div>
+<div class="suit-wrap"></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="web/icon.png" alt="Bonewager crowned die icon"><span>BONEWAGER<small>CROWN OF DICE</small></span></a>
+    <nav class="top" aria-label="Sections">
+      <a href="#roll">Roll &amp; Hold</a>
+      <a href="#stances">Stances</a>
+      <a href="#relics">Relics &amp; Pacts</a>
+      <a href="#modes">Modes</a>
+      <a href="#gallery">Gallery</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap" style="padding-left:0;padding-right:0;">
+    <div>
+      <div class="kicker">A dice-crafting roguelite</div>
+      <h1 class="title">BONEWAGER<em>CROWN OF DICE</em></h1>
+      <p class="subtitle">Roll bones. Break fate. Crown yourself.</p>
+      <p class="lede">Five dice, two rerolls and a table full of bad intentions. Hold what matters, turn the rest loose, then choose how to play the hand: STRIKE for blood, HOLD for balance, WARD for the long night. Three acts, three crowned bosses, one more wager.</p>
+      <ul class="chips">
+        <li class="p">Premium · No Ads</li>
+        <li class="p">No In-App Purchases</li>
+        <li>Fully Offline</li>
+        <li class="c">iPhone &amp; iPad</li>
+        <li class="v">English</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="#roll">Learn the Table</a>
+        <a class="btn ghost" href="support.html">Support</a>
+        <span class="soon">Coming to the App Store</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="Bonewager screenshots">
+      <img class="shift" src="web/shots/shot-01.jpg" alt="Bonewager title screen with crowned die emblem">
+      <img src="web/shots/shot-02.jpg" alt="The Unlit Regent final boss battle in Act III">
+    </div>
+  </section>
+
+  <section id="roll">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">One turn, three decisions</div>
+        <h2>HOLD. REROLL. COMMIT.</h2>
+        <p>Every turn starts with five dice. Tap the ones worth keeping, reroll the rest, then read the table before you play. No timer, no meter — just the hand in front of you and the enemy's next move.</p>
+      </div>
+      <div class="loop">
+        <div class="panel">
+          <div class="num">1</div>
+          <h3>Hold what talks</h3>
+          <p>Tap a die to lock it. Pairs, triples and runs are the start; a Full House or a four-die match is the threat. The table preview updates as you hold.</p>
+        </div>
+        <div class="panel">
+          <div class="num">2</div>
+          <h3>Reroll the rest</h3>
+          <p>Two rerolls every turn, three if you bring Maddox or hold the Wax Seal. Chase a stronger hand — or bank the safe pair before the rerolls run dry.</p>
+        </div>
+        <div class="panel">
+          <div class="num">3</div>
+          <h3>Choose an attitude</h3>
+          <p>STRIKE trades Block for damage. WARD trades damage for Block and healing. HOLD takes the middle road. The same dice can attack, defend or survive.</p>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>8</b><span>Hand rankings</span></div>
+        <div class="stat"><b>12</b><span>Game-changing relics</span></div>
+        <div class="stat"><b>3</b><span>Gamblers</span></div>
+        <div class="stat"><b>3&times;3</b><span>Fights per run</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stances">
+    <div class="wrap split">
+      <div class="copy">
+        <div class="eyebrow">Stances</div>
+        <h3>ONE HAND. THREE ATTITUDES.</h3>
+        <p>The dice decide what you can do. The stance decides what it costs. Read the enemy intent above the table, check your health bar and Fate count, then commit.</p>
+        <ul>
+          <li><b>STRIKE</b> — damage &times;1.5, Block &times;0.5. End the fight before it answers.</li>
+          <li><b>WARD</b> — damage &times;0.5, Block &times;1.5. Lumen heals and thickens the guard; the Thorn Rosary bites back.</li>
+          <li><b>HOLD</b> — full damage, full Block. No bonus, no penalty, never wrong.</li>
+        </ul>
+        <p>Fill Fate to 10 and your next hand breaks the crown: +12 damage, plus 2 more in every later Act. The Black Candle makes every Crownbreak heavier.</p>
+      </div>
+      <div class="phone"><img src="web/shots/shot-03.jpg" alt="Resolve panel showing damage and block gained from a pair"></div>
+    </div>
+  </section>
+
+  <section id="relics">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Build the table</div>
+        <h2>RELICS BREAK RULES. PACTS BREAK FLOORS.</h2>
+        <p>Every fight you clear offers one of three relics. Find the ones that fit your hand and your gambler — then spend the Crowns you banked on permanent Pacts in the Vault.</p>
+      </div>
+      <div class="split rev">
+        <div class="copy">
+          <div class="eyebrow">Twelve relics</div>
+          <h3>SMALL RULES, BIG SWINGS.</h3>
+          <p>Brass Knuckles turn humble pairs into chip damage. The Gilded Spur makes STRIKE hit like a verdict. Second Coin refuses one death per fight. Old Ledger pays you to keep walking.</p>
+          <div class="hand-grid" aria-label="Sample hand values">
+            <div class="hand"><span>Hand</span><b>PAIR</b><br>8 dmg · 4 block</div>
+            <div class="hand"><span>Hand</span><b>STRAIGHT</b><br>20 dmg · 10 block</div>
+            <div class="hand"><span>Hand</span><b>FULL HOUSE</b><br>26 dmg · 14 block</div>
+            <div class="hand"><span>Hand</span><b>BONEWAGER</b><br>50 dmg · 28 block</div>
+          </div>
+        </div>
+        <div class="phone"><img src="web/shots/shot-04.jpg" alt="Reward screen offering one of three relics after a fight"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modes">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Ways to wager</div>
+        <h2>THE WAGER. THE DAILY. THE VAULT.</h2>
+        <p>One run is short enough for a coffee break and mean enough to try again. Offline first, fully playable without an account.</p>
+      </div>
+      <div class="modes">
+        <div class="panel">
+          <h3>The Wager</h3>
+          <p>Three Acts, three fights each. The Pauper's Wake, The Brass Masquerade and The Hollow Crown. Each boss shifts phase at half health.</p>
+          <small>Vesper · Maddox · Sister Lumen</small>
+        </div>
+        <div class="panel">
+          <h3>Daily Wager</h3>
+          <p>The same date-seeded run for every player. Vesper only, no Pacts, no advantage. Keep a streak alive and chase the daily best.</p>
+          <small>New dice at midnight, local time</small>
+        </div>
+        <div class="panel">
+          <h3>The Vault</h3>
+          <p>Six permanent Pacts with five tiers each, bought with the Crowns every wager earns. Small edges that add up to a real chance.</p>
+          <small>Plays offline · saves on device</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Gallery</div>
+        <h2>THE TABLE IN FOUR COLOURS.</h2>
+        <p>Bone ivory, candle gold, garnet and violet. Built for one thumb, one hand and one more roll.</p>
+      </div>
+      <div class="gallery">
+        <figure><img src="web/shots/shot-01.jpg" alt="Early combat against the Tallow Thug in Act I"><figcaption>Act I · Hold your pair</figcaption></figure>
+        <figure><img src="web/shots/shot-02.jpg" alt="The Unlit Regent final boss at 288 HP"><figcaption>Act III · The Unlit Regent</figcaption></figure>
+        <figure><img src="web/shots/shot-03.jpg" alt="Hand resolved with damage and block numbers"><figcaption>One hand · Three stances</figcaption></figure>
+        <figure><img src="web/shots/shot-04.jpg" alt="Relic reward choice after clearing a fight"><figcaption>Claim a relic</figcaption></figure>
+        <figure><img src="web/shots/shot-05.jpg" alt="The Vault with six permanent Pacts"><figcaption>The Vault · Six Pacts</figcaption></figure>
+        <figure><img src="web/shots/shot-06.jpg" alt="Daily Wager streak and best score"><figcaption>Daily Wager</figcaption></figure>
+        <figure><img src="web/shots/shot-07.jpg" alt="Choose your gambler screen with three characters"><figcaption>Choose your gambler</figcaption></figure>
+        <figure><img src="web/shots/shot-08.jpg" alt="Victory result screen with score and Crowns earned"><figcaption>Crown broken</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2>THE CROWN IS EMPTY. YOUR TURN.</h2>
+    <p>Bonewager: Crown of Dice is a premium offline roguelite for iPhone and iPad. No ads, no in-app purchases, no account, no tracking.</p>
+    <div class="actions" style="justify-content:center;">
+      <a class="btn primary" href="support.html">Read Support &amp; FAQ</a>
+      <a class="btn ghost" href="privacy.html">Privacy Policy</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Bonewager: Crown of Dice · v1.0 · iPhone &amp; iPad · Offline</span>
+    <span><a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>
