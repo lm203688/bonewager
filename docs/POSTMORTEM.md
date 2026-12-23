@@ -1,7 +1,7 @@
 # Bonewager: Crown of Dice — Pre-Launch Retrospective and G3 Calibration Ledger
 
 Date opened: 2026-12-23 (G3 in the survivor/roguelite slate; after Neon Breach and Sablewake: Ember Horde).
-Status: v1.0 complete locally; App Store submission / launch pending on the Windows ASC environment.
+Status: v1.0 submitted to App Review on 2026-12-23 (ASC App ID 6851014490, build 1, submission 14c90c22-1712-4486-90b7-6551160b92e6, state WAITING_FOR_REVIEW). No user data yet; Day 7/14/28 tables below remain empty until real ASC data is available.
 
 This document follows the Sablewake postmortem handoff: a development-close retrospective is written now, then updated with **real App Store Connect data only** at Day 7 / 14 / 28. Nothing below labelled “hypothesis” may be promoted to “verified” until there is evidence.
 
@@ -20,7 +20,7 @@ This document follows the Sablewake postmortem handoff: a development-close retr
 | Store frames | 8 iPhone 1320×2868 + 8 iPad 2064×2752 | `store/` via `tools/make_store_shots.py` |
 | App icon | 1024×1024 RGB | `assets/icon.png` via `scripts/render_icon.gd` |
 | Pages | 3 pages, 8 gallery images; validator PASS | `tools/check_pages.py` |
-| Real user data | none yet; no ASC App record or build submitted at time of writing | ASC not yet queried for Bonewager |
+| Real user data | none yet; build 1 uploaded, attached and submitted 2026-12-23 (WAITING_FOR_REVIEW) | ASC API readback |
 
 ## 2. What worked (development close)
 
