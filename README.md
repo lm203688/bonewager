@@ -52,5 +52,5 @@ Latest local results: rules 98/98, state 31/31, UI smoke 186/186, balance 12/12 
 ## Release state
 
 - Local project complete and verified. Store metadata draft in `docs/APP_STORE_METADATA_DRAFT.md`; includes deliberate exclusions (no public TestFlight link, no Android/Web, no mainland China availability).
-- App Store Connect record, GitHub repo/Pages and Xcode 27 archive are prepared to run from the Windows environment; see `docs/GDD.md` §8 and `docs/POSTMORTEM.md`.
+- App Store Connect app 6851014490: build 1 (VALID) submitted 2026-12-23, state WAITING_FOR_REVIEW. GitHub: https://github.com/lm203688/bonewager ; Pages: https://lm203688.github.io/bonewager/ ; archive workflow 51265237059 succeeded (Xcode 27 / iOS 27 SDK). See `docs/GDD.md` §8 and `docs/POSTMORTEM.md`.
 - After approval, run `C:\Users\xing\Desktop\应用\游戏\工具\Sync-IosGameBackup.ps1` to create the local backup and update `备份清单.md` / `备份校验.json`.
